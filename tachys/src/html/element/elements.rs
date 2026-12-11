@@ -460,9 +460,9 @@ html_element_inner! {
 mod tests {
     use crate::{
         html::element::{
-            ElementChild, noscript, script, style, textarea, title,
+            ElementChild, em, noscript, p, script, style, textarea, title,
         },
-        view::RenderHtml,
+        view::{Position, RenderFlags, RenderHtml},
     };
 
     #[test]
@@ -542,5 +542,25 @@ mod tests {
             noscript().child("<p>enable JS</p>").to_html(),
             "<noscript><p>enable JS</p></noscript>"
         );
+    }
+
+    #[test]
+    fn hydrate_false_is_respected_by_nested_elements() {
+        // Rendering with `hydrate: false` must not emit hydration markers,
+        // including for the children of nested elements.
+        let view = p().child((
+            "Tagged",
+            " ",
+            None::<&str>,
+            vec![em().child("a"), em().child("b")],
+        ));
+        let mut buf = String::new();
+        view.to_html_with_buf(
+            &mut buf,
+            &mut Position::FirstChild,
+            RenderFlags::HYDRATE.with_hydrate(false),
+            vec![],
+        );
+        assert_eq!(buf, "<p>Tagged <em>a</em><em>b</em></p>");
     }
 }

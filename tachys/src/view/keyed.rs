@@ -315,7 +315,9 @@ where
         if flags.mark_branches && flags.escape {
             buf.close_branch("for");
         }
-        buf.push_str("<!>");
+        if flags.hydrate {
+            buf.push_str("<!>");
+        }
     }
 
     #[allow(unused)]
@@ -350,7 +352,9 @@ where
         if flags.mark_branches && flags.escape {
             buf.close_branch("for");
         }
-        buf.push_sync("<!>");
+        if flags.hydrate {
+            buf.push_sync("<!>");
+        }
     }
 
     fn hydrate<const FROM_SERVER: bool>(

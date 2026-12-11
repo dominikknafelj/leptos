@@ -448,7 +448,7 @@ where
                     position,
                     flags
                         .with_escape(E::ESCAPE_CHILDREN)
-                        .with_hydrate(E::HYDRATES_CHILDREN),
+                        .with_hydrate(flags.hydrate && E::HYDRATES_CHILDREN),
                     vec![],
                 );
             }
@@ -492,7 +492,7 @@ where
                     position,
                     flags
                         .with_escape(E::ESCAPE_CHILDREN)
-                        .with_hydrate(E::HYDRATES_CHILDREN),
+                        .with_hydrate(flags.hydrate && E::HYDRATES_CHILDREN),
                     vec![],
                 );
             }
